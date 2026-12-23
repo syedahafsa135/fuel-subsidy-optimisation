@@ -12,20 +12,20 @@
 
 In this course case, a state wants to stop giving every household the same fuel subsidy. Petrol would rise from RM2.05 to RM3.20 a litre. The first monthly budget is RM120,000, which can't cover all 435 eligible households, so the state needs a fair way to choose.
 
-## My role
+## Context and my part
 
-This was a group project with 4 people for TTTU6314 Business Intelligence and Analytics at UKM.
+A project for TTTU6314 Business Intelligence and Analytics at UKM.
 
 - **I did** the RapidMiner analysis and the predictive modelling. I also presented the pitch and answered the Q&A.
-- **The team built** the optimisation model, the scenarios and the dashboard together.
-- **In my individual version** I added a calibration check and a tougher rule for the optimiser to beat.
+- **I added** a calibration check and a tougher rule for the optimiser to beat.
+- The project also includes the optimisation model, the scenarios and the dashboard.
 
-## What we did
+## How it works
 
 1. **Data.** 500 simulated households, 12 columns, no missing values. I added 11 columns and log-transformed income and fuel burden, because both were very skewed.
 2. **Prediction.** I trained a linear regression on 7 household features to predict fuel burden. I turned the result into a probability that fuel takes 10% or more of income. I left out fuel litres, because burden is calculated from them.
 3. **Optimisation.** A model with 1,000 decision variables picks who is funded and how much they get. Each payment is RM600 plus a top-up of up to RM600. At least 60% of the money must go to lower-income (B40) households.
-4. **Testing.** We ran 15 scenarios and a fairness review.
+4. **Testing.** 15 scenarios and a fairness review test the plan.
 
 ![RapidMiner process](images/rapidminer-process.png)
 
@@ -83,7 +83,7 @@ The 11 sheets cover the data, the optimisation model, the dashboard, the 15 scen
 ## Limitations
 
 - The households are simulated. This shows how the method works, not real outcomes.
-- The data has no hardship label. We defined hardship as spending 10% or more of income on fuel.
+- The data has no hardship label. Hardship is defined as spending 10% or more of income on fuel.
 - A prediction can be wrong for one household. One family with a 14.7% burden narrowly missed out while another at 5.9% was funded.
 - 58 of the 190 households in hardship were not reached, because the budget ran out.
 
